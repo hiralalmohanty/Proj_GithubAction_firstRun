@@ -1,33 +1,34 @@
 import { test, expect } from '@playwright/test';
 
-test('saucedemo login test', { tag: '@regression' }, async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');    
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
-  await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
-});
+test.describe('Unauthenticated login tests', () => {
+  test.use({ storageState: { cookies: [], origins: [] } });
 
-test('saucedemo login test with invalid credentials', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');    
-  await page.fill('#user-name', 'invalid_user');
-  await page.fill('#password', 'invalid_password');
-  await page.click('#login-button');
-  await expect(page.locator('.error-message-container')).toHaveText('Epic sadface: Username and password do not match any user in this service');
-});
+  test('saucedemo login test', { tag: '@regression' }, async ({ page }) => {
+    await page.goto('https://www.saucedemo.com/');
+    await page.fill('#user-name', 'standard_user');
+    await page.fill('#password', 'secret_sauce');
+    await page.click('#login-button');
+    await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
+  });
 
-test('saucedemo login test with empty credentials', async ({ page }) => {
-  await page.goto('https://www.saucedemo.com/');    
-  await page.click('#login-button');
-  await expect(page.locator('.error-message-container')).toHaveText('Epic sadface: Username is required');
-}); 
+  test('saucedemo login test with invalid credentials', async ({ page }) => {
+    await page.goto('https://www.saucedemo.com/');
+    await page.fill('#user-name', 'invalid_user');
+    await page.fill('#password', 'invalid_password');
+    await page.click('#login-button');
+    await expect(page.locator('.error-message-container')).toHaveText('Epic sadface: Username and password do not match any user in this service');
+  });
+
+  test('saucedemo login test with empty credentials', async ({ page }) => {
+    await page.goto('https://www.saucedemo.com/');
+    await page.click('#login-button');
+    await expect(page.locator('.error-message-container')).toHaveText('Epic sadface: Username is required');
+  });
+});
 
 test('AddToCart', async ({ page }) => {
 
-  await page.goto('https://www.saucedemo.com/');
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+  await page.goto('/inventory.html');
   await page.click('#add-to-cart-sauce-labs-backpack');
   await page.click('.shopping_cart_link');
   await expect(page.locator('.inventory_item_name')).toHaveText('Sauce Labs Backpack');
@@ -36,10 +37,7 @@ test('AddToCart', async ({ page }) => {
 
 test('RemoveFromCart', async ({ page }) => {
 
-  await page.goto('https://www.saucedemo.com/');  
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+  await page.goto('/inventory.html');
   await page.click('#add-to-cart-sauce-labs-backpack');
   await page.click('.shopping_cart_link');
   await page.click('.cart_item .btn_secondary');
@@ -48,10 +46,7 @@ test('RemoveFromCart', async ({ page }) => {
 
 test('Checkout', async ({ page }) => {
 
-  await page.goto('https://www.saucedemo.com/');  
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+  await page.goto('/inventory.html');
   await page.click('#add-to-cart-sauce-labs-backpack');
   await page.click('.shopping_cart_link');  
 
@@ -66,20 +61,14 @@ test('Checkout', async ({ page }) => {
 
 test('Checkout setup before entering fields', async ({ page }) => {
 
-  await page.goto('https://www.saucedemo.com/');  
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+  await page.goto('/inventory.html');
   await page.click('#add-to-cart-sauce-labs-backpack');
   await page.click('.shopping_cart_link');    
 })
 
 test('Checkout with empty fields', async ({ page }) => {
 
-  await page.goto('https://www.saucedemo.com/');  
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+  await page.goto('/inventory.html');
   await page.click('#add-to-cart-sauce-labs-backpack');
   await page.click('.shopping_cart_link');  
   await page.click('#checkout');
@@ -89,30 +78,21 @@ test('Checkout with empty fields', async ({ page }) => {
 
 test('Checkout setup with empty last name 1', async ({ page }) => {
 
-  await page.goto('https://www.saucedemo.com/');  
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+  await page.goto('/inventory.html');
   await page.click('#add-to-cart-sauce-labs-backpack');
   await page.click('.shopping_cart_link');    
 })
 
 test('Checkout setup with empty last name 2', async ({ page }) => {
 
-  await page.goto('https://www.saucedemo.com/');  
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+  await page.goto('/inventory.html');
   await page.click('#add-to-cart-sauce-labs-backpack');
   await page.click('.shopping_cart_link');
 })
 
 test('Checkout setup with empty last name 3', async ({ page }) => {
 
-  await page.goto('https://www.saucedemo.com/');  
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+  await page.goto('/inventory.html');
   await page.click('#add-to-cart-sauce-labs-backpack');
   await page.click('.shopping_cart_link');    
 })
@@ -120,10 +100,7 @@ test('Checkout setup with empty last name 3', async ({ page }) => {
 
 test('Checkout setup with empty last name 4', async ({ page }) => {
 
-  await page.goto('https://www.saucedemo.com/');  
-  await page.fill('#user-name', 'standard_user');
-  await page.fill('#password', 'secret_sauce');
-  await page.click('#login-button');
+  await page.goto('/inventory.html');
   await page.click('#add-to-cart-sauce-labs-backpack');
   await page.click('.shopping_cart_link');  
 })
